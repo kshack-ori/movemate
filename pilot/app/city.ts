@@ -53,7 +53,7 @@ export function checklist(p:Profile,ids:string[]){
  [[habit,'Keep your routine'],[option.id===habit?'market':option.id,'Try something local'],['review','Review the monthly plan']]
  ]
 }
-export function maps(s:Stop){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((s.group===1&&['bus','metro','walk'].includes(s.id)?s.area:s.name+' '+s.area)+', Bengaluru, India')}
+export function maps(s:Stop){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((s.area.includes('Jayanagar')&&s.group===1&&['bus','metro','walk'].includes(s.id)?s.area:s.name+' '+s.area)+', Bengaluru, India')}
 
 
 // Keep the chosen leisure habit and essential. Compare only plausible replacements.
