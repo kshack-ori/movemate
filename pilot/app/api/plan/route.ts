@@ -1,7 +1,5 @@
-import {z} from 'zod'
 import {ranked,initial,interests,modes,spend} from '../../city'
-const amount=z.number().int().min(0).max(1000000)
-const schema=z.object({origin:z.string().max(40),role:z.enum(['Student','Professional','Family','Visitor']),budget:amount.min(1000),fixed:amount,food:z.enum(['South Indian','North Indian','Either']),diet:z.enum(['Non-vegetarian','Vegetarian','Flexible']),travel:z.array(z.string().refine(x=>modes.includes(x))).min(1).max(6),likes:z.array(z.string().refine(x=>interests.includes(x))).min(1).max(6),ritual:z.enum(['Morning walk','Coffee break','Evening game','Reading']),meals:amount.max(90),rides:amount.max(150),outings:amount.max(40)})
+import {schema} from "../../schema"
 export async function POST(req:Request){
  if(req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('content-type')!=='application/json')return new Response(null,{status:403})
  const raw=await req.text()
