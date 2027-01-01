@@ -1,24 +1,28 @@
-# MoveMate • Chennai to Bengaluru
+# MoveMate 4 · A new city with familiar routines
 
-Bring the routines you love into your first three days in Jayanagar. Pick a familiar meal, test a commute, save essentials and find a local version of your favourite habit.
+The pilot matches existing routines to five illustrative Bengaluru neighbourhoods. Jayanagar includes named places and sources. Other bases use local search queries. The website uses the same plan across the dashboard, simulator, map and 72-hour missions.
 
-## Jury demo
+## One-minute Envision demo
 
-1. Choose the ₹20,000 student example on a fresh browser. Morning walk maps to Madhavan Park.
-2. Open Test a lower budget. At ₹15,000 the original plan is ₹700 over.
-3. Keep the walk and breakfast. The planner considers only the allowed travel modes and food choices. Switching 40 rides from ₹40 to ₹20 saves ₹800 and leaves ₹100.
-4. Apply the change. Open First 3 days and show the BMTC bus in both the orientation and commute checklist. Prices are sample assumptions. Check travel feasibility in Maps.
+Select **Try the ₹20,000 demo**. This practice session leaves the browser’s saved plan alone. Show Anna Nagar Tower Park becoming a walk in Madhavan Park in Lifestyle DNA. Open the simulator and reduce the limit to ₹15,000. The original estimate is ₹15,700. Moving 40 rides from metro to bus saves ₹800, leaving ₹100 without giving up breakfast or the walk. Apply it and view the updated first two days. All prices are examples.
 
-## Build
+Use Tools to adjust quiet and social priorities together, resolve the conflict, compare rent, check which services are within 15 minutes and see how a refundable deposit changes the cash needed in month one. Try a phrase in Kannada, then open Comfort Zone to progress from familiar routines to local activities over four weeks.
 
-Use this pilot directory as the Next.js application root. With Node 22.18+ run npm install, npm test, npm run build and npm start. This directory can also be selected as a Vercel root. The live demo currently uses private ChatGPT Sites hosting. Classic is a separate legacy version.
+## How it works
 
-## How matching works
+- Lifestyle DNA counts five explicit checks against your selected cuisine, travel modes, ritual, interests and monthly limit. Personal labels describe your original habits. They do not retrieve your private history.
+- The neighbourhood search sorts by the number of unmet constraints, then weighted fit and cost. Rent, social ratings, commute and walking times in this comparison are examples. The commute uses a sample destination.
+- The simulator tests allowed meal and transport combinations. It protects the chosen leisure category and essential, minimises overspending and then changes as few choices as possible. It reports an infeasible limit instead of hiding a shortfall.
+- Move-in costs separate recurring expenses, one-off costs and the deposit. Fixed spending includes rent. Replace rather than add rent when switching base.
+- The 72-hour checklist, bookmarks and preferences use browser storage. Switching areas resets area-specific bookmarks and checklist progress. The phrasebook uses device speech where available and offers an external listening link. Local phrases are practice aids.
+- Live walking results are one-off estimates from a user-entered public landmark. Google Maps opens separately for directions. Named listings link to sources and need current availability checks.
 
-One form collects the origin, role, diet, interests, ritual, budget and monthly frequencies. The local matcher weights compatibility and cost. The budget tool searches meal and travel combinations while preserving the chosen activity and essentials. It minimizes overspend first, then the number of substitutions. The checklist derives from the same choices.
+## Development
 
-Optional Gemini matching runs through app/api/plan/route.ts only when the user opts in. Configure GEMINI_API_KEY and an available GEMINI_MODEL in server environment settings. Keep credentials out of Git and chat. Before enabling a paid key on a public host, add rate limits and billing controls. Input is validated and model outputs are limited to catalogue IDs. Invalid responses, missing keys and timeouts fall back to local matching. No model-generated business details are displayed.
+Use this pilot directory as the application root with Node 22.18 or newer. Run npm install, npm test, npm run build and npm start. The private deployment uses ChatGPT Sites. The Next.js directory can be independently built. make-offline.mjs bundles the React interface after the Next build. Set MOVEMATE_OUTPUT to choose the destination. No live services are required for offline scenario calculations.
 
-## Scope
+- POST /api/evaluate validates preferences and returns deterministic analysis, milestones and discoveries. The browser has the same local logic. Free-text home labels are omitted from this evaluation.
+- POST /api/plan supports optional Gemini catalogue matching with GEMINI_API_KEY and GEMINI_MODEL. The user must opt in. Missing keys, unsupported model output, invalid IDs, timeouts and dietary conflicts fall back to the local matcher.
+- POST /api/walk uses GOOGLE_PLACES_API_KEY for Places API (New) Text Search and routing summaries. Only a requested public landmark, category and area are used. No GPS is collected. A search can make two billable provider requests. Keep the server private and review provider terms, quotas and abuse controls before enabling live keys. Never put secrets in the browser bundle, a commit or chat.
 
-This is a Jayanagar pilot. Changing the origin does not retrieve a separate origin dataset. The user describes their own habits. Named places link to references. Category searches require user verification. The diagram is schematic. The street map opens an OpenStreetMap view around the metro station. All prices are illustrative. Plans and bookmarks stay in the browser. No booking, live fares or account creation.
+No rental inventory, live price feeds, route guarantees or trained lifestyle model are implied.
