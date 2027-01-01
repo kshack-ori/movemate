@@ -1,11 +1,31 @@
-# MoveMate · Envision
+# MoveMate • Envision
 
-Open MoveMate.html directly in Chrome for an offline demo. Use fictional details. This mode saves only in the current browser when local storage is available.
+A lifestyle-first relocation planner for students, professionals and travellers moving to Chennai, Bengaluru or Hyderabad.
 
-Owner-only deployment https://movemate-envision-sai.coiledshrimp2048.chatgpt.site
+## Run without setup
 
-The hosted app serves the same page through worker/index.ts and stores one JSON plan per signed-in user in D1. movemate.mjs is the self-contained compiled Worker. Run node test.mjs with Node 22.13+ for in-memory SQLite integration checks. Deploy only behind the trusted Sites identity gateway that strips caller identity headers and provides authenticated identity. Bind DB and apply the SQL migration. The raw worker must never be exposed directly to untrusted clients.
+Download MoveMate.html and open the file directly in Chrome or Edge. Select Plan my move for a personal profile or Explore demo for a sample student. The offline edition uses browser storage where available and local intent matching. Map links and transit operator websites need internet. Keep exports private.
 
-The ranking combines a priority rating, a penalty for overspending, a direct vote and an inverse-distance weighted average of votes on similar neighbourhoods. Scores are illustrative, not probabilities. The assistant matches words against three intents and calculates answers from the current plan. No generative AI service or live listing feed is connected.
+## Hosted app
 
-Demo with a Chennai student who has ₹22,000 per month and likes green spaces. Pass on Adyar, choose Anna Nagar and ask how much is left. With sample costs the answer is ₹1,500.
+https://movemate-envision-sai.coiledshrimp2048.chatgpt.site
+
+The hosted edition uses ChatGPT sign-in and an owner-private audience. D1 stores one plan per signed-in identity. Use only behind the Sites gateway that removes user-supplied authentication headers and injects verified user IDs. Never expose the Worker on its own directly to public requests. Bind DB and run drizzle/0000_petite_saracen.sql once for a new database. The existing deployment already has this table. Do not share access broadly without reviewing provider quotas, abuse prevention and user-data handling.
+
+## Optional integrations
+
+Set GEMINI_API_KEY and GOOGLE_PLACES_API_KEY as server-side secrets through the site's environment settings, then deploy. Gemini requires a Gemini API project. Set GEMINI_MODEL to an available text model identifier if needed. Otherwise the app discovers stable Flash models. Live results require Google Places API (New) access. Restrict keys to their corresponding APIs and review quotas and billing. Never paste a key into source, the HTML or a support chat. No keys are distributed in this project.
+
+Without keys, the app keeps the on-device guide and Google Maps links. Gemini requires explicit session opt-in. Queries include a short plan summary, not your private notes or custom tasks. Live place searches send a category, area, city and relevant search preferences only when requested. The app does not persist provider responses. Opening external links sends the query to that service.
+
+## Source and tests
+
+Use Node 22.13 or later. The GitHub edition includes a prebuilt movemate.mjs module. Run node --test test.mjs to test it without dependencies. To rebuild from the client and worker directories in the GitHub checkout, run npm install, npm run build, then npm test. The managed Sites checkout uses its own build and packaging tools. No database files, login credentials or deployed secrets belong in source control.
+
+## Matching
+
+Ten sample areas per city have illustrative rent and six attribute scores. The score combines weighted preferences, spending headroom, explicit saves and ratings, and inverse-distance weighting over previously rated neighbourhoods. The shortlist prioritizes affordable areas and moves skipped areas down. The match percentage is a heuristic, not a calibrated prediction. Actual rentals, commute duration, accessibility and venue availability need independent verification. Local tips are private user notes, not verified community reviews.
+
+## Demo
+
+Choose a Chennai student moving to Bengaluru with ₹22,000, quiet streets and public transport. Save Jayanagar, skip Basavanagudi as too crowded, choose Jayanagar and review the ₹1,500 remaining. Edit the first week, try the savings question and open the food guide. Use Profile to export or delete your plan.
